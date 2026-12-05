@@ -1,6 +1,6 @@
 // Logbook: la página se pide siempre a la red (con la copia guardada como respaldo sin cobertura),
 // así una versión nueva aparece al abrir la app. Solo atiende sus propios archivos, no los de /material/.
-const CACHE='libro-vuelo-v10';
+const CACHE='libro-vuelo-v11';
 const BASE=new URL('./',self.registration.scope).href;
 const CORE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
